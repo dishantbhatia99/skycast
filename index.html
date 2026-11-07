@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04070f">
-<meta name="description" content="SkyCast AI helps you explore local weather forecasts, sunset outlooks, sky previews, moon phases, stargazing conditions and live weather maps.">
-<title>SkyCast AI – Weather, Sunset Forecasts & Sky Preview</title>
+<meta name="description" content="SkyCast AI — weather forecasts, sunset outlook, sky visualisation and stargazing tools.">
+<title>SkyCast AI — Understand the Sky</title>
 <link rel="manifest" href="manifest.json">
-<link rel="canonical" href="https://dishantbhatia99.github.io/skycast/">
+<link rel="canonical" href="https://dishantbhatia99.github.io/Skycast.ai/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SkyCast AI – Weather, Sunset Forecasts & Sky Preview">
-<meta property="og:description" content="Explore local weather forecasts, sunset outlooks, sky previews, moon phases and stargazing conditions with SkyCast AI.">
-<meta property="og:url" content="https://dishantbhatia99.github.io/skycast/">
+<meta property="og:title" content="SkyCast AI — Understand the Sky">
+<meta property="og:description" content="Weather forecasts, sunset outlook, sky visualisation and stargazing tools.">
+<meta property="og:url" content="https://dishantbhatia99.github.io/Skycast.ai/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SkyCast AI – Weather, Sunset Forecasts & Sky Preview">
-<meta name="twitter:description" content="Explore local weather forecasts, sunset outlooks, sky previews, moon phases and stargazing conditions with SkyCast AI.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkyCast AI","url":"https://dishantbhatia99.github.io/skycast/","description":"Explore local weather forecasts, sunset outlooks, sky previews, moon phases and stargazing conditions with SkyCast AI.","applicationCategory":"WeatherApplication","operatingSystem":"Any"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SkyCast AI","url":"https://dishantbhatia99.github.io/Skycast.ai/","description":"Weather forecasts, sunset outlook, sky visualisation and stargazing tools.","applicationCategory":"WeatherApplication","operatingSystem":"Any"}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("skycast_theme")||"dark"}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#111a2d;--panel2:#0c1425;--line:#293752;--text:#f4f7ff;--muted:#9eacc8;--gold:#ffbf7a;--pink:#f0789b;--blue:#86a8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2c50 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:18px 14px 100px}.app{max-width:760px;margin:auto}
@@ -78,10 +77,31 @@ button.secondary,.btn.secondary{background:rgba(92,242,255,.06);color:#dff8ff;bo
 .brand-footer{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:#6f84aa}
 .notice{color:#8ea2c6}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== v3 additions ===== */
+[hidden]{display:none!important}
+.tools{margin:-8px 0 16px}.tools .chip{font:inherit;font-size:12px;cursor:pointer}
+.alert{display:flex;flex-direction:column;gap:2px;padding:11px 0;border-bottom:1px solid rgba(255,111,181,.2)}.alert:last-of-type{border:0}.alert span{color:var(--muted);font-size:13px}
+#alerts::before{background:linear-gradient(135deg,rgba(255,111,181,.85),rgba(255,194,122,.5))}
+.ask-log{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:300px;overflow-y:auto}.bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line}.bub.me{align-self:flex-end;background:linear-gradient(120deg,#5cf2ff,#9b7bff);color:#06101f}.bub.ai{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--hud)}
+.tip{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(120,200,255,.1);font-size:14px}.tip:last-child{border:0}.tip i{font-style:normal;font-size:20px}
+.ev{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(120,200,255,.1);font-size:13px}.ev:last-child{border:0}.ev small{display:block;color:var(--muted)}
+:root[data-theme=light]{color-scheme:light;--bg:#eef3fb;--text:#0d1830;--muted:#51628a;--gold:#c26a00;--cyan:#0a7a99;--hud:rgba(40,90,200,.16)}
+:root[data-theme=light] body{background:radial-gradient(ellipse at 50% -10%,#cfe1ff 0,transparent 55%),var(--bg);color:var(--text)}
+:root[data-theme=light] body::before,:root[data-theme=light] body::after{opacity:.22}
+:root[data-theme=light] .card{background:rgba(255,255,255,.78);box-shadow:0 12px 36px rgba(30,60,120,.12)}
+:root[data-theme=light] input,:root[data-theme=light] select{background:#fff;color:var(--text);border-color:rgba(40,90,200,.28)}
+:root[data-theme=light] button.secondary,:root[data-theme=light] .btn.secondary,:root[data-theme=light] .chip{background:rgba(40,90,200,.07);color:#14306b;border-color:rgba(40,90,200,.3)}
+:root[data-theme=light] .chip.active{background:linear-gradient(120deg,#5cf2ff,#9b7bff);color:#06101f}
+:root[data-theme=light] .metric,:root[data-theme=light] .hr{background:rgba(255,255,255,.72);border-color:rgba(40,90,200,.16)}
+:root[data-theme=light] .bottom{background:rgba(255,255,255,.85)}:root[data-theme=light] .bottom button{color:#3c5282}
+:root[data-theme=light] .pill{color:#0b5a73}:root[data-theme=light] .tag,:root[data-theme=light] .notice,:root[data-theme=light] .section-sub,:root[data-theme=light] .brand-footer{color:#51628a}
+:root[data-theme=light] .summary{color:#2a3b63}:root[data-theme=light] .bar{background:rgba(0,0,0,.08)}:root[data-theme=light] .bub.ai{background:rgba(40,90,200,.06)}
+:root[data-theme=light] .forecast-day,:root[data-theme=light] .tip,:root[data-theme=light] .ev{border-color:rgba(40,90,200,.14)}
 </style>
 </head>
 <body><main class="app">
 <header><div><div class="brand">🌤️ SkyCast <span>AI</span></div><div class="tag">Understand the Sky. Imagine the Possibilities.</div></div><span class="pill">LIVE WEATHER</span></header>
+<div class="chips tools"><button class="chip" id="unitBtn">Switch to °F</button><button class="chip" id="langBtn">Hinglish</button><button class="chip" id="themeBtn">☀️ Light</button><button class="chip" id="notifyBtn">🔔 Alerts</button><button class="chip" id="installBtn" hidden>⬇ Install app</button></div>
 <section>
 <div class="eyebrow">Your sky, at a glance</div><h1>Catch the sky at its<br><span style="color:var(--gold)">most beautiful.</span></h1>
 <p class="hero-copy">Check local weather, explore a sunset outlook, preview the sky at different times, and plan your next stargazing session.</p>
@@ -89,6 +109,7 @@ button.secondary,.btn.secondary{background:rgba(92,242,255,.06);color:#dff8ff;bo
 <div class="row"><button class="secondary" id="gpsBtn">◎ Use my location</button><span class="notice" id="status" role="status">Loading forecast…</span></div>
 <div id="saved" class="chips"></div>
 </section>
+<section class="card" id="alerts" hidden><div class="eyebrow">Weather alerts</div><div id="alertList"></div><p class="notice" style="margin-top:10px">Model-based signals for today, not official warnings. Alert notifications appear while SkyCast is open or installed.</p></section>
 <section class="card" id="home">
 <div class="eyebrow">Sunset outlook · estimate</div><div class="location" id="place">Finding your sky…</div>
 <div class="bigscore"><span id="score">--</span><small>/100</small></div><p class="summary" id="summary">Weather conditions are loading.</p><div class="bar"><i id="scorebar" style="width:0%"></i></div>
@@ -96,6 +117,8 @@ button.secondary,.btn.secondary{background:rgba(92,242,255,.06);color:#dff8ff;bo
 <div class="metric"><span>🌇 Sunset</span><strong id="sunset">--</strong></div><div class="metric"><span>🌄 Sunrise</span><strong id="sunrise">--</strong></div><div class="metric"><span>☁️ Cloud cover</span><strong id="cloud">--</strong></div><div class="metric"><span>💧 Humidity</span><strong id="humidity">--</strong></div><div class="metric"><span>👁️ Visibility</span><strong id="visibility">--</strong></div><div class="metric"><span>🌧️ Rain chance</span><strong id="rain">--</strong></div>
 </div><p class="notice" style="margin-top:13px">Sunset score is a simple weather-based estimate, not a guarantee of actual colours. Weather data from Open-Meteo.</p><div class="row" style="margin-top:14px"><button class="secondary" id="saveBtn">♡ Save city</button><button class="secondary" id="refreshBtn">↻ Refresh</button></div>
 </section>
+<h2 class="section-title" id="ask">Ask SkyCast</h2><p class="section-sub">Quick answers from the live forecast for your city. Works in English and Hinglish.</p>
+<section class="card"><div class="chips" id="askChips"></div><div id="askLog" class="ask-log" aria-live="polite"></div><div class="search" style="margin:0"><input id="askIn" placeholder="Kal baarish hogi? / Can I go for a run?" aria-label="Ask a question"><button id="askBtn">Ask</button></div><p class="notice" style="margin-top:10px">Answers come from rules applied to the Open-Meteo forecast. This is not a live AI model.</p></section>
 <h2 class="section-title" id="preview">Sky Preview</h2><p class="section-sub">A local visualisation guided by the selected time and forecast conditions.</p>
 <section class="card preview">
 <div class="preview-head"><div class="eyebrow">Atmosphere visualiser</div><div class="row" style="margin-top:8px"><label class="notice" for="previewTime">Preview time</label><input id="previewTime" type="time" value="18:30" style="max-width:145px"></div>
@@ -109,6 +132,7 @@ button.secondary,.btn.secondary{background:rgba(92,242,255,.06);color:#dff8ff;bo
 <h2 class="section-title" id="hourly">Next 24 hours</h2><section class="card"><div class="hours" id="hours"><p class="notice">Loading forecast…</p></div></section>
 <h2 class="section-title" id="forecast">7-day forecast</h2><p class="section-sub">Daily temperature range, rain chance and sunset time.</p><section class="card" id="days"><p class="notice">Loading forecast…</p></section>
 <h2 class="section-title" id="stargazing">Moon & stargazing</h2><section class="card"><div class="eyebrow">Moon phase estimate</div><div class="location" id="moonName">Calculating…</div><p class="summary" id="moonText">The moon phase is calculated locally from the date.</p><div class="grid"><div class="metric"><span>🌔 Illumination</span><strong id="moonIllum">--</strong></div><div class="metric"><span>📅 Forecast date</span><strong id="todayDate">--</strong></div><div class="metric"><span>✨ Stargazing</span><strong id="starTip">--</strong></div></div></section>
+<section class="card"><div class="eyebrow">Sky events · estimate</div><div id="events"></div><div class="row" style="margin-top:12px"><a class="btn secondary" href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener noreferrer">🛰️ ISS pass times ↗</a></div><p class="notice" style="margin-top:12px">Moon dates are approximate (±1 day). Meteor peaks are yearly averages and vary.</p></section>
 <h2 class="section-title" id="maps">Live Maps</h2><p class="section-sub">Radar, storms, wind, clouds and air quality around your selected city.</p>
 <section class="card"><div class="time-buttons" id="mapTabs"><button data-map="radar">🌧️ Radar</button><button class="secondary" data-map="thunder">⛈️ Storm</button><button class="secondary" data-map="wind">💨 Wind</button><button class="secondary" data-map="clouds">☁️ Clouds</button><button class="secondary" data-map="pm2p5">😷 AQI</button></div>
 <div class="map-frame"><iframe id="mapFrame" title="Live weather map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
@@ -118,6 +142,7 @@ button.secondary,.btn.secondary{background:rgba(92,242,255,.06);color:#dff8ff;bo
 <section class="card"><div class="eyebrow">Air quality · live</div><div class="bigscore"><span id="aqiScore">--</span><small>US AQI</small></div><p class="summary" id="aqiLabel">Loading air quality…</p><div class="bar"><i id="aqiBar" style="width:0%"></i></div>
 <div class="grid"><div class="metric"><span>PM2.5</span><strong id="aqiPm25">--</strong></div><div class="metric"><span>PM10</span><strong id="aqiPm10">--</strong></div><div class="metric"><span>Ozone</span><strong id="aqiO3">--</strong></div></div>
 <p class="notice" style="margin-top:13px">Air-quality data from Open-Meteo (CAMS model). It is a model estimate and can differ from nearby ground stations.</p></section>
+<h2 class="section-title" id="health">Health & outdoor tips</h2><section class="card"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"><div class="metric"><span>☀️ UV index (max today)</span><strong id="uvVal">--</strong></div><div class="metric"><span>🌡️ Feels like (max today)</span><strong id="feelVal">--</strong></div></div><div id="tips" style="margin-top:8px"></div><p class="notice" style="margin-top:8px">General guidance from the forecast, not medical advice.</p></section>
 <h2 class="section-title" id="map">Sky Map</h2><section class="card map-card"><div><div class="map-icon">🌌</div><strong>Explore stars, planets & constellations</strong><p>Open the full interactive Stellarium sky in your browser. For best results, allow location and use landscape mode if needed.</p></div><a class="btn" href="https://stellarium-web.org/" target="_blank" rel="noopener noreferrer">Open interactive sky ↗</a></section>
 <h2 class="section-title" id="about">About SkyCast</h2><section class="card"><p class="summary">Created & developed by <strong>Dishant Bhatia</strong>.</p><div class="row" style="margin-top:13px"><a class="btn secondary" href="https://www.instagram.com/skycast.ai/" target="_blank" rel="noopener noreferrer">Instagram · SkyCast AI</a><a class="btn secondary" href="https://www.instagram.com/dshnt.x/" target="_blank" rel="noopener noreferrer">Creator profile</a></div></section>
 <div class="brand-footer">Made with ❤️ by Dishant Bhatia · © 2026 SkyCast AI<br>Weather source: Open-Meteo · Forecast visualisations are estimates.</div>
@@ -132,13 +157,13 @@ function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}
 function drawSaved(){let box=$('saved');box.replaceChildren();let list=getSaved();if(!list.length){box.innerHTML='<span class="notice">Save your favourite cities for quick access.</span>';return}list.forEach(n=>{let b=document.createElement('button');b.className='chip';b.textContent='♥ '+n;b.onclick=()=>{$('city').value=n;searchCity()};box.appendChild(b)})}
 async function searchCity(){
  let q=$('city').value.trim();if(!q){say('Enter a city name first.');return}say('Finding city…');
- try{let r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(q));if(!r.ok)throw Error('Geocoding service unavailable');let g=await r.json();if(!g.results?.length)throw Error('City not found. Try another spelling.');let x=g.results[0];place={name:x.name,region:x.admin1||'',country:x.country||'',lat:x.latitude,lon:x.longitude};await loadWeather()}catch(e){say(e.message||'Could not find that city.')}
+ try{let r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(q));if(!r.ok)throw Error('Geocoding service unavailable');let g=await r.json();if(!g.results?.length)throw Error('City not found. Try another spelling.');let x=g.results[0];place={name:x.name,region:x.admin1||'',country:x.country||'',lat:x.latitude,lon:x.longitude};store('skycast_last',q);await loadWeather()}catch(e){say(e.message||'Could not find that city.')}
 }
 async function loadWeather(){
  if(!place)return;say('Loading live weather…');$('place').textContent=place.name+(place.region?', '+place.region:'')+(place.country?', '+place.country:'');
  try{
- const u=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,visibility,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,cloud_cover,visibility,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=7&timezone=auto`;
- let res=await fetch(u);if(!res.ok)throw Error('Weather service returned '+res.status);weather=await res.json();renderWeather();say('Updated just now · Open-Meteo');drawSaved();updateMoon();drawScene();renderStorm();updateMapFrame();loadAQI();renderHourly();renderPhoto();
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,visibility,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,cloud_cover,visibility,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,apparent_temperature_max,wind_speed_10m_max&forecast_days=7&timezone=auto`;
+ let res=await fetch(u);if(!res.ok)throw Error('Weather service returned '+res.status);weather=await res.json();renderWeather();say('Updated just now · Open-Meteo');drawSaved();updateMoon();drawScene();renderStorm();updateMapFrame();loadAQI();renderHourly();renderPhoto();renderInsights();
  }catch(e){say('Weather unavailable: '+(e.message||'network issue'));$('summary').textContent='Could not load live weather. Check your internet and try refresh.'}
 }
 function findHour(date,hour){if(!weather)return -1;let target=date+'T'+String(hour).padStart(2,'0')+':00';return weather.hourly.time.indexOf(target)}
@@ -154,7 +179,7 @@ function renderWeather(){
  $('cloud').textContent=cl==null?'--':Math.round(cl)+'%';$('humidity').textContent=hum==null?'--':Math.round(hum)+'%';$('visibility').textContent=vis==null?'--':vis.toFixed(1)+' km';$('rain').textContent=rain+'%';
  let score=100;score-=cl<25?(25-cl)*.2:cl>65?(cl-65)*1.15:0;score-=Math.max(0,10-(vis||0))*2;score-=rain*.42;score=Math.max(0,Math.min(100,Math.round(score)));
  $('score').textContent=score;$('scorebar').style.width=score+'%';$('summary').textContent=score>=75?'Promising conditions for a colourful sunset. Look for breaks in the clouds near the horizon.':score>=50?'Mixed conditions: some colour is possible, but clouds or haze may reduce the view.':'The forecast suggests limited sunset visibility. Check the western horizon before heading out.';
- $('days').replaceChildren();d.time.forEach((date,j)=>{let row=document.createElement('div');row.className='forecast-day';let day=document.createElement('strong');day.textContent=new Date(date+'T12:00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});let desc=document.createElement('span');desc.className='muted';desc.textContent=`${Math.round(d.temperature_2m_min[j])}°–${Math.round(d.temperature_2m_max[j])}°C · Rain ${d.precipitation_probability_max[j]??'--'}%`;let sun=document.createElement('span');sun.className='right';sun.textContent='🌇 '+time12(d.sunset[j]);row.append(day,desc,sun);$('days').appendChild(row)});
+ renderDays();
  $('previewTime').value=ss?.slice(11,16)||'18:30';selectedTime='sunset';document.querySelectorAll('[data-time]').forEach(b=>b.classList.toggle('active',b.dataset.time===selectedTime));
 }
 function updateMoon(){
@@ -291,7 +316,7 @@ function renderHourly(){
  let H=weather.hourly,box=$('hours');box.replaceChildren();let cur=(weather.current?.time||'').slice(0,13)+':00',s=H.time.findIndex(x=>x>=cur);if(s<0)s=0;
  for(let i=s;i<Math.min(s+24,H.time.length);i++){
   let d=weather.daily.time.indexOf(H.time[i].slice(0,10)),hr=+H.time[i].slice(11,13),sr=d>=0?skToH(weather.daily.sunrise[d].slice(11,16)):6,ss=d>=0?skToH(weather.daily.sunset[d].slice(11,16)):18;
-  let card=document.createElement('div');card.className='hr';let a=document.createElement('b');a.textContent=i===s?'Now':new Date(H.time[i]).toLocaleTimeString([],{hour:'numeric'});let ic=document.createElement('span');ic.className='ic';ic.textContent=wxIcon(H.weather_code?.[i]??0,hr>=sr&&hr<ss);let tp=document.createElement('strong');tp.textContent=H.temperature_2m?.[i]==null?'--':Math.round(H.temperature_2m[i])+'°';let rn=document.createElement('em');rn.textContent='💧'+(H.precipitation_probability?.[i]??0)+'%';card.append(a,ic,tp,rn);box.appendChild(card)}
+  let card=document.createElement('div');card.className='hr';let a=document.createElement('b');a.textContent=i===s?'Now':new Date(H.time[i]).toLocaleTimeString([],{hour:'numeric'});let ic=document.createElement('span');ic.className='ic';ic.textContent=wxIcon(H.weather_code?.[i]??0,hr>=sr&&hr<ss);let tp=document.createElement('strong');tp.textContent=H.temperature_2m?.[i]==null?'--':Tn(H.temperature_2m[i])+'°';let rn=document.createElement('em');rn.textContent='💧'+(H.precipitation_probability?.[i]??0)+'%';card.append(a,ic,tp,rn);box.appendChild(card)}
 }
 function renderPhoto(){
  let d=weather.daily,idx=Math.max(0,d.time.indexOf(new Date().toLocaleDateString('en-CA'))),m=60000,sr=new Date(d.sunrise[idx]).getTime(),ss=new Date(d.sunset[idx]).getTime(),f=(a,b)=>time12(new Date(a))+' – '+time12(new Date(b));
@@ -315,7 +340,7 @@ function renderStorm(){
  box.textContent=msg+` · Max rain chance ${Math.round(maxRain)}%`+(wind!=null?` · Wind ${Math.round(wind)} km/h`:'');
 }
 async function loadAQI(){
- if(!place)return;
+ if(!place)return;aqiVal=null;
  try{
   let r=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,pm10,pm2_5,ozone&timezone=auto`);if(!r.ok)throw Error('AQI service returned '+r.status);
   let c=(await r.json()).current||{},a=c.us_aqi;if(a==null)throw Error('No air-quality data for this location');
@@ -323,7 +348,7 @@ async function loadAQI(){
   let k=cats.find(x=>a<=x[0]);
   $('aqiScore').textContent=Math.round(a);$('aqiScore').parentElement.style.color=k[2];$('aqiLabel').textContent=k[1]+' · '+k[3];
   $('aqiBar').style.width=Math.min(100,a/3)+'%';$('aqiBar').style.background=k[2];
-  $('aqiPm25').textContent=c.pm2_5==null?'--':Math.round(c.pm2_5)+' µg/m³';$('aqiPm10').textContent=c.pm10==null?'--':Math.round(c.pm10)+' µg/m³';$('aqiO3').textContent=c.ozone==null?'--':Math.round(c.ozone)+' µg/m³';
+  $('aqiPm25').textContent=c.pm2_5==null?'--':Math.round(c.pm2_5)+' µg/m³';$('aqiPm10').textContent=c.pm10==null?'--':Math.round(c.pm10)+' µg/m³';$('aqiO3').textContent=c.ozone==null?'--':Math.round(c.ozone)+' µg/m³';aqiVal=a;renderInsights();
  }catch(e){$('aqiScore').textContent='--';$('aqiLabel').textContent='Air quality unavailable: '+(e.message||'network issue');$('aqiBar').style.width='0%'}
 }
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{mapMode=b.dataset.map;document.querySelectorAll('[data-map]').forEach(x=>x.classList.toggle('secondary',x!==b));updateMapFrame()}));
@@ -331,6 +356,82 @@ $('searchBtn').addEventListener('click',searchCity);$('city').addEventListener('
 $('saveBtn').addEventListener('click',()=>{if(!place)return;let a=getSaved();if(!a.includes(place.name))a.push(place.name);a=a.slice(-8);try{localStorage.setItem(savedKey,JSON.stringify(a))}catch{}drawSaved();$('saveBtn').textContent='♥ City saved'});
 $('gpsBtn').addEventListener('click',()=>{if(!navigator.geolocation){say('Location is not supported in this browser.');return}say('Requesting location permission…');navigator.geolocation.getCurrentPosition(async p=>{place={name:'My location',region:'',country:'',lat:p.coords.latitude,lon:p.coords.longitude};try{let r=await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${place.lat}&longitude=${place.lon}&language=en&format=json`);let g=await r.json();if(g.results?.[0]){let x=g.results[0];place.name=x.name;place.region=x.admin1||'';place.country=x.country||'';$('city').value=x.name}}catch{}await loadWeather()},()=>say('Location permission denied. Search for a city instead.'),{enableHighAccuracy:false,timeout:10000})});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$ (b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})));
+
+/* ===== v3 additions: alerts, assistant, health, sky events, PWA, language, theme, units ===== */
+let lang='en',unit='C',aqiVal=null;
+try{lang=localStorage.getItem('skycast_lang')||'en';unit=localStorage.getItem('skycast_unit')||'C'}catch{}
+const L=(e,h)=>lang==='hi'?h:e,Tn=c=>Math.round(unit==='F'?c*9/5+32:c),store=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const HI={'Your sky, at a glance':'Aapka aasman, ek nazar mein','Check local weather, explore a sunset outlook, preview the sky at different times, and plan your next stargazing session.':'Local mausam dekho, sunset outlook explore karo, alag-alag time ka sky preview dekho aur agla stargazing plan karo.','Search':'Dhundo','◎ Use my location':'◎ Meri location','Weather alerts':'Mausam alerts','Sunset outlook · estimate':'Sunset outlook · andaza','☁️ Cloud cover':'☁️ Baadal','💧 Humidity':'💧 Nami','👁️ Visibility':'👁️ Door tak dikhna','🌧️ Rain chance':'🌧️ Baarish ka chance','Ask SkyCast':'SkyCast se poocho','Quick answers from the live forecast for your city. Works in English and Hinglish.':'Apni city ke live forecast se turant jawab. English aur Hinglish dono chalte hain.','Best photo times':'Photo ke best time','Next 24 hours':'Agle 24 ghante','7-day forecast':'7 din ka forecast','Moon & stargazing':'Chand aur stargazing','Moon phase estimate':'Chand ki phase · andaza','Sky events · estimate':'Aasman ke events · andaza','Live Maps':'Live Maps','Air quality':'Hawa ki quality','Air quality · live':'Hawa ki quality · live','Health & outdoor tips':'Sehat aur bahar ke tips','☀️ UV index (max today)':'☀️ UV index (aaj ka max)','🌡️ Feels like (max today)':'🌡️ Mehsoos hota hai (aaj ka max)','About SkyCast':'SkyCast ke baare mein','↻ Refresh':'↻ Refresh karo','Ask':'Poocho'};
+function applyLang(){
+ document.documentElement.lang=lang==='hi'?'hi-Latn':'en';
+ document.querySelectorAll('.section-title,.section-sub,.eyebrow,.hero-copy,.metric>span,#searchBtn,#gpsBtn,#refreshBtn,#askBtn').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;let t=lang==='hi'?(HI[el.dataset.en]||el.dataset.en):el.dataset.en;if(el.textContent!==t)el.textContent=t});
+ $('langBtn').textContent=lang==='hi'?'English':'Hinglish';$('unitBtn').textContent=L('Switch to °','°')+(unit==='C'?'F':'C')+L('',' mein dekho');
+}
+function renderDays(){let d=weather.daily,box=$('days');box.replaceChildren();d.time.forEach((date,j)=>{let row=document.createElement('div');row.className='forecast-day';let day=document.createElement('strong');day.textContent=new Date(date+'T12:00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});let desc=document.createElement('span');desc.className='muted';desc.textContent=`${Tn(d.temperature_2m_min[j])}°–${Tn(d.temperature_2m_max[j])}°${unit} · ${L('Rain','Baarish')} ${d.precipitation_probability_max[j]??'--'}%`;let sun=document.createElement('span');sun.className='right';sun.textContent='🌇 '+time12(d.sunset[j]);row.append(day,desc,sun);box.appendChild(row)})}
+function wxInfo(i){let d=weather.daily,H=weather.hourly,ss=d.sunset[i],k=H.time.indexOf(ss.slice(0,13)+':00');return{rain:d.precipitation_probability_max[i]??0,hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],feel:d.apparent_temperature_max?.[i]??d.temperature_2m_max[i],uv:d.uv_index_max?.[i]??0,wind:d.wind_speed_10m_max?.[i]??0,ss,sr:d.sunrise[i],date:d.time[i],cloud:k>=0?H.cloud_cover[k]:50,storm:H.time.some((t,n)=>t.slice(0,10)===d.time[i]&&H.weather_code?.[n]>=95)}}
+/* alerts */
+function getAlerts(){if(!weather)return[];let a=[],w=wxInfo(0),f=Tn(w.feel)+'°'+unit;
+ if(w.storm)a.push(['⛈️',L('Thunderstorm signal today','Aaj thunderstorm ka signal hai'),L('Stay away from open fields and tall trees.','Khule maidan aur unche ped se door raho.')]);
+ if(w.rain>=80)a.push(['🌧️',L('Heavy rain likely ('+w.rain+'%)','Tez baarish ka chance ('+w.rain+'%)'),L('Carry an umbrella and allow extra travel time.','Chhata rakho aur safar mein extra time lo.')]);
+ if(w.feel>=40)a.push(['🥵',L('Extreme heat, feels like '+f,'Bahut garmi, feel '+f),L('Drink water often and avoid the midday sun.','Paani peete raho aur dopahar ki dhoop se bacho.')]);
+ if(w.lo<=3)a.push(['🥶',L('Very cold night, low '+Tn(w.lo)+'°'+unit,'Bahut thandi raat, low '+Tn(w.lo)+'°'+unit),L('Dress in layers.','Layers mein kapde pehno.')]);
+ if(w.wind>=45)a.push(['💨',L('Strong winds up to '+Math.round(w.wind)+' km/h','Tez hawa '+Math.round(w.wind)+' km/h tak'),L('Secure loose items and take care while riding.','Dhyan rakho, bike par savdhan raho.')]);
+ if(aqiVal>=150)a.push(['😷',L('Unhealthy air, AQI '+Math.round(aqiVal),'Hawa kharab hai, AQI '+Math.round(aqiVal)),L('Limit outdoor exercise and wear a mask.','Bahar ki exercise kam karo aur mask lagao.')]);
+ if(w.uv>=8)a.push(['☀️',L('Very high UV ('+Math.round(w.uv)+')','Bahut tez UV ('+Math.round(w.uv)+')'),L('Use sunscreen and seek shade at midday.','Sunscreen lagao aur dopahar mein chhaon mein raho.')]);
+ return a}
+function renderAlerts(){let a=getAlerts(),box=$('alerts');box.hidden=!a.length;if(!a.length)return;$('alertList').replaceChildren(...a.map(x=>{let r=document.createElement('div');r.className='alert';let s=document.createElement('b');s.textContent=x[0]+' '+x[1];let p=document.createElement('span');p.textContent=x[2];r.append(s,p);return r}));notifyAlerts(a)}
+async function notifyAlerts(a){try{if(!('Notification' in window)||Notification.permission!=='granted'||localStorage.getItem('skycast_notify')!=='1')return;let k=(place?.name||'')+weather.daily.time[0]+a.map(x=>x[1]).join();if(localStorage.getItem('skycast_nk')===k)return;store('skycast_nk',k);let t='SkyCast · '+(place?.name||''),o={body:a.map(x=>x[0]+' '+x[1]).join('\n'),icon:'icon-192.png',tag:'skycast-alert'},r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();r?r.showNotification(t,o):new Notification(t,o)}catch{}}
+function notifyLabel(){let on=false;try{on='Notification' in window&&Notification.permission==='granted'&&localStorage.getItem('skycast_notify')==='1'}catch{}$('notifyBtn').textContent=on?L('🔔 Alerts on','🔔 Alerts chalu'):L('🔕 Alerts off','🔕 Alerts band')}
+/* health tips */
+function renderHealth(){if(!weather)return;let w=wxInfo(0),t=[],uvN=w.uv>=11?L('Extreme','Bahut zyada'):w.uv>=8?L('Very high','Bahut tez'):w.uv>=6?L('High','Tez'):w.uv>=3?L('Moderate','Madhyam'):L('Low','Kam');
+ $('uvVal').textContent=Math.round(w.uv)+' · '+uvN;$('feelVal').textContent=Tn(w.feel)+'°'+unit;
+ if(w.uv>=3)t.push(['🧴',L('Wear SPF 30+ sunscreen and sunglasses between 10 am and 4 pm.','10 se 4 baje ke beech SPF 30+ sunscreen aur chashma lagao.')]);
+ if(aqiVal>100)t.push(['😷',L('Air is poor (AQI '+Math.round(aqiVal)+'). Consider a mask outdoors, and keep workouts indoors if you are sensitive.','Hawa kharab hai (AQI '+Math.round(aqiVal)+'). Bahar mask lagao, aur zyada sensitive ho to exercise ghar ke andar karo.')]);
+ if(w.feel>=35)t.push(['💧',L('It will feel hot. Drink water regularly and rest in the shade.','Garmi zyada lagegi. Paani peete raho aur chhaon mein aaram karo.')]);
+ if(w.rain>=40)t.push(['☂️',L('Rain chance is '+w.rain+'%. Keep an umbrella handy.','Baarish ka chance '+w.rain+'% hai. Chhata saath rakho.')]);
+ if(w.lo<=12)t.push(['🧥',L('The low is '+Tn(w.lo)+'°'+unit+'. Take a light jacket for the evening.','Low '+Tn(w.lo)+'°'+unit+' rahega. Shaam ke liye halki jacket rakho.')]);
+ if(w.wind>=30)t.push(['💨',L('Windy day, up to '+Math.round(w.wind)+' km/h. Take care on two-wheelers.','Hawa tez hai, '+Math.round(w.wind)+' km/h tak. Two-wheeler par dhyan rakho.')]);
+ if(!t.length)t.push(['✅',L('Comfortable conditions. A good day to be outside.','Mausam aaram ka hai. Bahar nikalne ke liye achha din.')]);
+ $('tips').replaceChildren(...t.map(x=>{let r=document.createElement('div');r.className='tip';let i=document.createElement('i');i.textContent=x[0];let s=document.createElement('span');s.textContent=x[1];r.append(i,s);return r}))}
+function renderInsights(){if(!weather)return;renderAlerts();renderHealth()}
+/* sky events */
+const MP=29.530588,mAge=t=>(((t-Date.UTC(2000,0,6,18,14))/864e5%MP)+MP)%MP,mIll=t=>(1-Math.cos(2*Math.PI*mAge(t)/MP))/2;
+const SHOWERS=[['Quadrantids',1,3,'~80/hr'],['Lyrids',4,22,'~18/hr'],['Eta Aquariids',5,6,'~50/hr'],['Perseids',8,12,'~100/hr'],['Orionids',10,21,'~20/hr'],['Leonids',11,17,'~15/hr'],['Geminids',12,14,'~120/hr'],['Ursids',12,22,'~10/hr']];
+function renderEvents(){let now=Date.now(),y=new Date().getFullYear(),age=mAge(now),fd=d=>new Date(now+d*864e5).toLocaleDateString([],{day:'numeric',month:'short'}),nf=((14.765-age)%MP+MP)%MP,nn=(MP-age)%MP||MP;
+ let sh=SHOWERS.map(s=>{let t=Date.UTC(y,s[1]-1,s[2],12);if(t<now-864e5)t=Date.UTC(y+1,s[1]-1,s[2],12);return{n:s[0],r:s[3],t}}).sort((a,b)=>a.t-b.t).slice(0,3);
+ let box=$('events');box.replaceChildren();let g=document.createElement('div');g.className='grid';g.style.cssText='grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0';
+ [['🌕 '+L('Next full moon','Agla full moon'),'≈ '+fd(nf)],['🌑 '+L('Next new moon','Agla new moon'),'≈ '+fd(nn)]].forEach(m=>{let d=document.createElement('div');d.className='metric';let s=document.createElement('span');s.textContent=m[0];let b=document.createElement('strong');b.textContent=m[1];d.append(s,b);g.appendChild(d)});box.appendChild(g);
+ sh.forEach(s=>{let days=Math.ceil((s.t-now)/864e5),ill=Math.round(mIll(s.t)*100),note=ill<=30?L('dark skies, good','andhera aasman, achha'):ill>=70?L('bright moon hides faint meteors','tez chand halke meteors chhupa dega'):L('some moonlight','thodi chandni');
+  let r=document.createElement('div');r.className='ev';let l=document.createElement('div');let n=document.createElement('strong');n.textContent='☄️ '+s.n;let sm=document.createElement('small');sm.textContent=new Date(s.t).toLocaleDateString([],{day:'numeric',month:'short'})+' · '+(days<=0?L('tonight','aaj raat'):L('in '+days+' days',days+' din mein'))+' · '+L('moon ','chand ')+ill+'% · '+note;l.append(n,sm);let z=document.createElement('span');z.textContent=s.r;r.append(l,z);box.appendChild(r)})}
+/* Ask SkyCast */
+function answer(q){
+ if(!weather)return L('Pick a city first and I will check the forecast.','Pehle city chuno, phir main forecast dekhta hu.');
+ const s=q.toLowerCase(),H=lang==='hi'||/\b(kal|aaj|kya|hai|hoga|hogi|baarish|barish|mausam|kar|sakta|sakti|chahiye|nahi|tare|garmi|thand|mujhe|ghoom|jaun|jana|dhoop|chhata|bhai|raat|lagana|padega)\b/.test(s),l=(e,h)=>H?h:e,di=/parso|day after/.test(s)?2:/\bkal\b|tomorrow|tmrw/.test(s)?1:0,w=wxInfo(di),dn=[l('today','aaj'),l('tomorrow','kal'),l('the day after tomorrow','parso')][di],aq=di===0?aqiVal:null,u='°'+unit;
+ if(/\b(bike|ride|run|jog|walk|trip|cricket|football|outdoor|bahar|ghoom|picnic|trek|hike|safar|match|cycle|cycling)\b/.test(s)){
+  let bad=[],soft=[];if(w.storm)bad.push(l('thunderstorm signal','thunderstorm ka signal'));if(w.rain>=60)bad.push(l('rain chance '+w.rain+'%','baarish ka chance '+w.rain+'%'));else if(w.rain>=30)soft.push(l('some rain risk ('+w.rain+'%)','thodi baarish ka risk ('+w.rain+'%)'));if(w.feel>=38)soft.push(l('heat (feels '+Tn(w.feel)+u+')','garmi (feel '+Tn(w.feel)+u+')'));if(w.wind>=40)bad.push(l('strong wind','tez hawa'));if(aq>150)bad.push('AQI '+Math.round(aq));else if(aq>100)soft.push('AQI '+Math.round(aq));
+  return bad.length?'🚫 '+l('Better to skip it '+dn+': ','Ise '+dn+' skip karna behtar hai: ')+bad.join(', ')+'.':soft.length?'⚠️ '+l('Doable '+dn+', but watch for: ','Ho sakta hai '+dn+', par dhyan rakho: ')+soft.join(', ')+'. '+l('Early morning or after sunset is best.','Subah jaldi ya sunset ke baad best rahega.'):'✅ '+l('Looks good '+dn+'. Rain chance '+w.rain+'%, high '+Tn(w.hi)+u+'.','Mast mauka hai '+dn+'. Baarish ka chance '+w.rain+'%, max '+Tn(w.hi)+u+'.')}
+ if(/rain|umbrella|baarish|barish|chhata|chata|bheeg|monsoon/.test(s))return '☂️ '+(w.rain>=60?l('Yes, take an umbrella. ','Haan, chhata le jao. '):w.rain>=30?l('Maybe. Keep an umbrella handy. ','Ho sakti hai. Chhata saath rakho. '):l('Unlikely. ','Kam chance hai. '))+l('Rain chance '+dn+': '+w.rain+'%.','Baarish ka chance '+dn+': '+w.rain+'%.');
+ if(/sunset|sunrise|golden|photo|shoot|suraj/.test(s)){let g=new Date(new Date(w.ss).getTime()-36e5);return '🌇 '+l('Sunset '+dn+' is at '+time12(w.ss)+'. Golden hour: '+time12(g)+' to '+time12(w.ss)+'. Cloud cover near sunset: '+Math.round(w.cloud)+'%.','Sunset '+dn+' '+time12(w.ss)+' par hai. Golden hour: '+time12(g)+' se '+time12(w.ss)+'. Sunset ke aas-paas baadal: '+Math.round(w.cloud)+'%.')+(di===0&&$('score').textContent!=='--'?l(' Sunset score: ',' Sunset score: ')+$('score').textContent+'/100.':'')}
+ if(/star|tare|tara|stargaz|milky|night sky|moon|chand|meteor/.test(s)){let k=weather.hourly.time.indexOf(w.date+'T22:00'),c=k>=0?weather.hourly.cloud_cover[k]:w.cloud,ill=Math.round(mIll(new Date(w.date+'T20:00:00').getTime())*100);
+  return '✨ '+(c<30&&ill<50?l('Great night for stars. ','Taare dekhne ke liye badhiya raat. '):c<30?l('Clear sky, but the bright moon will wash out faint stars. ','Aasman saaf hai, par tez chand halke taare chhupa dega. '):c<60?l('Partly cloudy. Expect gaps. ','Aanshik baadal. Beech-beech mein dikhenge. '):l('Mostly cloudy. Poor for stargazing. ','Zyada baadal. Stargazing ke liye kamzor. '))+l('Cloud cover around 10 pm: '+Math.round(c)+'%, moon '+ill+'% lit.','Raat 10 baje baadal: '+Math.round(c)+'%, chand '+ill+'% roshan.')}
+ if(/aqi|air|pollution|mask|hawa|smog|dhuan/.test(s))return aqiVal==null?l('Air quality data is not available right now.','Abhi hawa ki quality ka data nahi mila.'):'😷 '+l('Live AQI is '+Math.round(aqiVal)+'. ','Abhi AQI '+Math.round(aqiVal)+' hai. ')+(aqiVal>150?l('Wear a mask (N95/FFP2) outdoors and limit exercise.','Bahar N95/FFP2 mask lagao aur exercise kam karo.'):aqiVal>100?l('Sensitive people should wear a mask outdoors.','Sensitive logon ko bahar mask lagana chahiye.'):l('No mask needed.','Mask ki zarurat nahi.'))+(di>0?l(' (Live air quality is for now, not '+dn+'.)',' (Ye abhi ka AQI hai, '+dn+' ka nahi.)'):'');
+ if(/\buv\b|sunscreen|tan\b|dhoop|sunburn/.test(s))return '☀️ '+l('UV index '+dn+' peaks at '+Math.round(w.uv)+'. '+(w.uv>=3?'Use sunscreen.':'Low risk.'),'UV index '+dn+' max '+Math.round(w.uv)+' rahega. '+(w.uv>=3?'Sunscreen lagao.':'Khatra kam hai.'));
+ if(/hot|cold|temp|garmi|thand|heat|degree|kitna|feel|warm/.test(s))return '🌡️ '+l('High '+Tn(w.hi)+u+', low '+Tn(w.lo)+u+' '+dn+', feeling up to '+Tn(w.feel)+u+'.','Max '+Tn(w.hi)+u+', min '+Tn(w.lo)+u+' '+dn+', mehsoos '+Tn(w.feel)+u+' tak hoga.');
+ return l('Try: "Will it rain tomorrow?", "Can I go for a bike ride?", "How is the sunset?", "Can I see stars tonight?" or "Do I need a mask?"','Ye try karo: "Kal baarish hogi?", "Bike trip kar sakta hu?", "Sunset kaisa rahega?", "Aaj raat tare dikhenge?" ya "Mask lagana padega?"')}
+function ask(q){q=(q||$('askIn').value).trim();if(!q)return;let log=$('askLog');[['me',q],['ai',answer(q)]].forEach(([c,t])=>{let b=document.createElement('div');b.className='bub '+c;b.textContent=t;log.appendChild(b)});log.scrollTop=log.scrollHeight;$('askIn').value=''}
+['☂️ Kal baarish hogi?','🏍️ Bike trip kar sakta hu?','🌇 Sunset kaisa rahega?','✨ Aaj raat tare dikhenge?','😷 Mask lagana padega?'].forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>ask(t);$('askChips').appendChild(b)});
+{let b=document.createElement('div');b.className='bub ai';b.textContent='Hi! Ask me about rain, sunset, stars, air quality or whether it is a good time to head out. Hinglish chalta hai.';$('askLog').appendChild(b)}
+$('askBtn').onclick=()=>ask();$('askIn').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+/* toolbar: units, language, theme, notifications, install */
+$('unitBtn').onclick=()=>{unit=unit==='C'?'F':'C';store('skycast_unit',unit);applyLang();if(weather){renderDays();renderHourly();renderInsights()}};
+$('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';store('skycast_lang',lang);applyLang();renderEvents();notifyLabel();if(weather){renderDays();renderInsights()}};
+function applyTheme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#eef3fb':'#04070f';$('themeBtn').textContent=t==='light'?'🌙 Dark':'☀️ Light'}
+$('themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='light'?'dark':'light';store('skycast_theme',t);applyTheme(t)};
+$('notifyBtn').onclick=async()=>{if(!('Notification' in window)){say('Notifications are not supported in this browser.');return}let on=localStorage.getItem('skycast_notify')==='1'&&Notification.permission==='granted';if(on){store('skycast_notify','0')}else{let p=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(p!=='granted'){say('Notification permission was not granted.');notifyLabel();return}store('skycast_notify','1');store('skycast_nk','');renderAlerts()}notifyLabel()};
+let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('installBtn').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+applyTheme(document.documentElement.dataset.theme||'dark');applyLang();renderEvents();notifyLabel();
+try{let l=localStorage.getItem('skycast_last');if(l)$('city').value=l}catch{}
 window.addEventListener('resize',drawScene);drawSaved();drawScene();searchCity();
 </script>
 </body></html>
